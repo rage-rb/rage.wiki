@@ -8,7 +8,7 @@ The application is a demo software for shipping companies to book a time slot to
 2) an available slots page where users can select a specific timeslot;
 3) a confirmation page;
 
-Have a peek at the deployed application at https://clumsy-squirrel-4315.pages.dev. You can find the complete example at [rage-rb/rails-integration-app#1](https://github.com/rage-rb/rails-integration-app/pull/1).
+Have a peek at the deployed application at https://clumsy-squirrel-4315.pages.dev. You can find the complete example at [rage-rb/rails-integration-app#2](https://github.com/rage-rb/rails-integration-app/pull/2).
 
 # Adding rage-rb
 
@@ -108,7 +108,7 @@ This step will differ for different applications. For this application, we will 
 
 Also, we will add several middlewares. Rage has its own middleware stack, and by default, it doesn't copy middlewares from the Rails middleware stack.
 
-For this app, we will add `ActionDispatch::HostAuthorization` for all environments, and `ActionDispatch::Reloader` (to support code reloading) with `ActiveRecord::Migration::CheckPending` (to verify there are no pending migrations) in development. 
+For this app, we will add `ActionDispatch::HostAuthorization` for all environments, and `ActiveRecord::Migration::CheckPending` (to verify there are no pending migrations) in development. 
 
 ```diff
 --- a/config/application.rb
@@ -126,7 +126,6 @@ For this app, we will add `ActionDispatch::HostAuthorization` for all environmen
 +
 +    config.middleware.use ActionDispatch::HostAuthorization
 +    if Rails.env.development?
-+      config.middleware.use ActionDispatch::Reloader
 +      config.middleware.use ActiveRecord::Migration::CheckPending
 +    end
 +  end
@@ -273,6 +272,16 @@ bookings ✓ [======================================] 00/50 VUs  1m0s  25.00 ite
 </details>
 
 We can see that while p(95) response time with Rails increases to 2.4 seconds, it stays constant at 5ms with Rage. While the results might differ with different Puma settings, the test shows that Rage can better handle traffic spikes and process many more requests using the same hardware.
+
+# Multi applications
+
+Rage supports having both Rails and Rage controllers in the same application. This allows you to integrate Rage into Rails applications with both full-stack and API parts. Additionally, you can use this feature to migrate to Rage gradually, controller by controller.
+
+To use this feature, update Rage controllers to inherit from `RageController::API`, leaving Rails controllers intact. Then, update your `config.ru` file to run `Rage.multi_application`:
+
+```ruby
+run Rage.multi_application
+```
 
 # Optional: background processing
 
