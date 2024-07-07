@@ -270,7 +270,7 @@ bookings ✓ [======================================] 00/50 VUs  1m0s  25.00 ite
 
 </details>
 
-We can see that while p(95) response time with Rails increases to 2.4 seconds, it stays constant at 5ms with Rage. While the results might differ with different Puma settings, the test shows that Rage can better handle traffic spikes and process many more requests using the same hardware.
+We can see that while the p95 latency increases to 2.4 seconds with Rails, it stays constant at 5ms with Rage. While the results might differ with different Puma settings, the test shows that Rage can better handle traffic spikes and process many more requests using the same hardware.
 
 # Multi applications
 
