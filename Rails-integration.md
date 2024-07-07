@@ -77,14 +77,13 @@ Now, let's update our application to use Rage instead of Rails to handle incomin
 ```diff
 --- a/config.ru
 +++ b/config.ru
-@@ -2,5 +2,5 @@
+@@ -2,5 +2,4 @@
  
  require_relative "config/environment"
  
 -run Rails.application
 -Rails.application.load_server
 +run Rage.application
-+Rage.load_middlewares(self)
 ```
 
 Also, we will now need to start the server using the `rage s` command, so let's update the Dockerfile:
@@ -145,7 +144,7 @@ Also, let's update the CORS middleware. Initially, the application was using `Ra
 -
 -    config.middleware.insert_before 0, Rack::Cors do
 -      allow do
--        origins "localhost:5173"
+-        origins "localhost:5173", "https://clumsy-squirrel-4315.pages.dev"
 -
 -        resource "*",
 -          headers: :any,
@@ -275,7 +274,7 @@ We can see that while p(95) response time with Rails increases to 2.4 seconds, i
 
 # Multi applications
 
-Rage supports having both Rails and Rage controllers in the same application. This allows you to integrate Rage into Rails applications with both full-stack and API parts. Additionally, you can use this feature to migrate to Rage gradually, controller by controller.
+Rage supports having both Rails and Rage controllers in the same application. This allows you to integrate Rage into the Rails applications with both full-stack and API parts. Additionally, you can use this feature to migrate to Rage gradually, controller by controller.
 
 To use this feature, update Rage controllers to inherit from `RageController::API`, leaving Rails controllers intact. Then, update your `config.ru` file to run `Rage.multi_application`:
 
@@ -351,7 +350,7 @@ Let's now update our `CreateBooking` interactor to send our imaginary email in t
  end
 ```
 
-If you now try to book a slot, you will see that the server responds to the user instantly. Several seconds later, once the email is sent, a corresponding entry will be logged:
+If you now try to book a slot, you will see that the server responds to the user instantly. Several seconds later, once the "email" is sent, a corresponding entry will be logged:
 
 ```
 [qmmgvhdlzz2jesej] timestamp=2024-01-04T17:30:12+00:00 pid=17673 level=info method=POST path=/bookings controller=bookings action=create status=200 duration=6.78
