@@ -121,7 +121,11 @@ end
 
 ![Successful connections](https://github.com/user-attachments/assets/133fabf4-4551-4dfe-b08b-2bac06dc4d9f)
 <br>
-![p95 message latency](https://github.com/user-attachments/assets/9372d3b5-c199-427f-8656-2e520685bbdc)
-![p95 time to connect](https://github.com/user-attachments/assets/413765ec-516d-438a-b483-250b82a0bcb0)
-![CPU utilization](https://github.com/user-attachments/assets/ac0cc388-c6db-4d18-8145-19a4436e5512)
-![Memory usage](https://github.com/user-attachments/assets/5114146a-c323-44ef-b4e2-6c2104e08015)
+<div style="display: flex">
+  <img src="https://github.com/user-attachments/assets/9372d3b5-c199-427f-8656-2e520685bbdc">
+  <img src="https://github.com/user-attachments/assets/413765ec-516d-438a-b483-250b82a0bcb0">
+</div>
+<div style="display: flex">
+  <img src="https://github.com/user-attachments/assets/ac0cc388-c6db-4d18-8145-19a4436e5512">
+  <img src="https://github.com/user-attachments/assets/5114146a-c323-44ef-b4e2-6c2104e08015">
+</div>
