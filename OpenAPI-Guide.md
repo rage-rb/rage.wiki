@@ -205,7 +205,7 @@ class Api::V1::UsersController < ApplicationController
 end
 ```
 
-For the maximum flexibility, you can use shared references. Finally, `Rage::OpenAPI` can automatically build the response schema based on `ActiveRecord` models or [Alba](https://github.com/okuramasafumi/alba) resources.
+For the maximum flexibility, you can use [shared references](#shared-references). Finally, `Rage::OpenAPI` can automatically build the response schema based on `ActiveRecord` models or [Alba](https://github.com/okuramasafumi/alba) resources.
 
 For example, let's say we have the following Alba resource:
 
@@ -271,7 +271,7 @@ end
 
 ### Requests
 
-The `@request` tag is pretty similar to the `@response` tag - it can accept an inline YAML, a shared reference, or an `ActiveRecord` model. In the latter case, `Rage::OpenAPI` will strip all internal attributes from the response, e.g. `id`, `created_at`, or `type`.
+The `@request` tag is pretty similar to the `@response` tag - it can accept an inline YAML, a [shared reference](#shared-references), or an `ActiveRecord` model. In the latter case, `Rage::OpenAPI` will strip all internal attributes from the response, e.g. `id`, `created_at`, or `type`.
 
 ```ruby
 class Api::V1::UsersController < ApplicationController
