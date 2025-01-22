@@ -15,7 +15,7 @@ Additionally, the `have_http_status` matcher is available to test the response s
 
 This API is only available inside the `request` specs after requiring `rage/rspec`.
 
-# Examples
+## Examples
 
 ### Testing the response
 
