@@ -81,6 +81,20 @@ end
 
 To migrate from ActionCable, mount the `Rage.cable.application` in your `config.ru` file and update parent classes for your connections and channels. [Rage.cable.broadcast](https://rage-rb.pages.dev/Rage/Cable#broadcast-class_method) can be used to publish messages to streams.
 
+## Redis Adapter
+
+If your `Rage::Cable` application runs on multiple servers, you can use the Redis Adapter to synchronize broadcasts between them. The adapter is based on Redis Streams, which means subscribers do not lose messages during network disruptions. Also, the adapter is only used to synchronize broadcasts between different servers. Therefore, if Redis becomes unavailable due to an outage, subscribers connected to the same server as the broadcaster will still receive broadcasts.
+
+To enable the adapter, create a `config/cable.yml` file with the per-environment configuration:
+
+```yaml
+production:
+  adapter: redis
+  url: <%= ENV["REDIS_URL"] %>
+```
+
+All keys except `adapter` and `channel_prefix` will be passed directly to [redis-client](https://github.com/redis-rb/redis-client?tab=readme-ov-file#configuration).
+
 ## Benchmarks
 
 The following benchmark shows the ability of both Rage and Rails to handle 10000 concurrent WebSocket connections.
