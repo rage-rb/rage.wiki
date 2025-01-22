@@ -246,7 +246,7 @@ schema:
           type: string
 ```
 
-Most Alba features, including associations, key transformations, and typed attributes, are supported. Use the `[]` or `Array<>` to specify that the endpoint returns a collection:
+Most Alba features, including associations, key transformations, inheritance, and typed attributes, are supported. Use the `[]` or `Array<>` to specify that the endpoint returns a collection:
 
 ```ruby
 class Api::V1::UsersController < ApplicationController
@@ -269,9 +269,18 @@ class Api::V1::UsersController < ApplicationController
 end
 ```
 
+Response tags can also be global, in which case they will be applied to all actions of all child controllers:
+
+```ruby
+class Api::V1::BaseController < ApplicationController
+  # @response 404 { status: "NOT_FOUND" }
+  # @response 500 { status: "ERROR", message: String }
+end
+```
+
 ### Requests
 
-The `@request` tag is pretty similar to the `@response` tag - it can accept an inline YAML, a [shared reference](#shared-references), or an `ActiveRecord` model. In the latter case, `Rage::OpenAPI` will strip all internal attributes from the response, e.g. `id`, `created_at`, or `type`.
+The `@request` tag is pretty similar to the `@response` tag - it can accept an inline YAML, a [shared reference](#shared-references), or an `ActiveRecord` model. In the latter case, `Rage::OpenAPI` will strip all internal attributes from the request, e.g. `id`, `created_at`, or `type`.
 
 ```ruby
 class Api::V1::UsersController < ApplicationController
