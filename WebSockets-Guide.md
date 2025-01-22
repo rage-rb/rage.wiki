@@ -1,6 +1,4 @@
-# Rage Cable
-
-Rage Cable is an ActionCable-compatible implementation of WebSocket server, allowing real-time communication between the client and the server.
+`Rage::Cable` is an ActionCable-compatible implementation of WebSocket server, allowing real-time communication between the client and the server.
 
 Similar to Action Cable, it routes messages based on "channels" and "streams" using just one underlying WebSocket connection and is fully compatible with [@rails/actioncable](https://www.npmjs.com/package/@rails/actioncable).
 
@@ -9,11 +7,11 @@ See API docs for more information:
 - [Channel API](https://rage-rb.pages.dev/Rage/Cable/Channel)
 - [Connection API](https://rage-rb.pages.dev/Rage/Cable/Connection)
 
-# Enabling Rage Cable
+## Enabling `Rage::Cable`
 
-Rage Cable is always mounted as a separate Rack application, which gives you the freedom to use it either as part of your application or in standalone mode using a separate process.
+`Rage::Cable` is always mounted as a separate Rack application, which gives you the freedom to use it either as part of your application or in standalone mode using a separate process.
 
-To enable Rage Cable, update your `config.ru` file to mount the `RageCable` component at the URL of your choice:
+To enable `Rage::Cable`, update your `config.ru` file to mount the `RageCable` component at the URL of your choice:
 
 ```ruby
 map "/cable" do
@@ -30,7 +28,7 @@ map "/cable" do
 end
 ```
 
-# Connections
+## Connections
 
 The connection setup is similar to Action Cable - inherit from the `Rage::Cable::Connection` class to accept or reject connections:
 
@@ -60,7 +58,7 @@ end
 
 Inside the connection class, you have access to the `request`, `cookies`, and `session` objects. Also, query parameters can be accessed using the `params` object.
 
-# Channels
+## Channels
 
 A channel represents a specific type of messages coming through the underlying WebSocket connection. `Rage::Cable::Channel` exposes the `transmit` and `broadcast` helpers along with the `before_subscribe`/`after_subscribe` hooks and the `periodically` helper:
 
@@ -79,11 +77,11 @@ class ChatChannel < Rage::Cable::Channel
 end
 ```
 
-# Migrating from ActionCable
+## Migrating from ActionCable
 
 To migrate from ActionCable, mount the `Rage.cable.application` in your `config.ru` file and update parent classes for your connections and channels. [Rage.cable.broadcast](https://rage-rb.pages.dev/Rage/Cable#broadcast-class_method) can be used to publish messages to streams.
 
-# Benchmarks
+## Benchmarks
 
 The following benchmark shows the ability of both Rage and Rails to handle 10000 concurrent WebSocket connections.
 
