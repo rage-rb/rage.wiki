@@ -143,7 +143,7 @@ class ApplicationController
 end
 ```
 
-In this example, `Rage::OpenAPI` will follow all applications of the `authenticate_by_token` callback, take into account the `skip_before_action` calls, and apply the corresponding security scheme to all necessary controller actions. By default, the scheme that corresponds with the `authenticate_with_http_token` method is used:
+In this example, `Rage::OpenAPI` will follow all applications of the `authenticate_by_token` callback, take into account the `skip_before_action` calls, and apply the corresponding security scheme to all necessary controller actions. By default, the scheme that corresponds with the [authenticate_with_http_token](https://rage-rb.pages.dev/RageController/API#authenticate_with_http_token-instance_method) method is used:
 
 ```yaml
 type: http
@@ -382,7 +382,7 @@ Rage.configure do
 end
 ```
 
-A custom tag resolver is a `proc` that is passed to the `config.openapi.tag_resolver` configuration. It is invoked for every endpoint `Rage::OpenAPI` processes and accepts three arguments:
+A custom tag resolver is a `proc` that is passed to the `config.openapi.tag_resolver` [configuration](https://rage-rb.pages.dev/Rage/Configuration). It is invoked for every endpoint `Rage::OpenAPI` processes and accepts three arguments:
 
 * the controller class;
 * the action symbol;
