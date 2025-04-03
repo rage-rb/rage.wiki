@@ -1,20 +1,21 @@
 ## Usage
 
-`Rage::OpenAPI` is a lightweight solution that allows you to create and customize an OpenAPI specification for your application. To enable OpenAPI specification for an application, first add `prism` to your Gemfile:
-
-```ruby
-source "https://rubygems.org"
-
-gem "prism"
-```
-
-Then, update your `config.ru` file to mount the `Rage::OpenAPI` component at the URL of your choice. For example:
+`Rage::OpenAPI` is a lightweight solution that allows you to create and customize an OpenAPI specification for your application. To enable OpenAPI specification for an application, update your `config.ru` file to mount the `Rage::OpenAPI` component at the URL of your choice. For example:
 
 ```ruby
 map "/publicapi" do
   run Rage.openapi.application
 end
 ```
+
+Alternatively, `Rage::OpenAPI` can also be mounted in `config/routes.rb`:
+
+```ruby
+Rage.routes.draw do
+  mount Rage.openapi.application, at: "/publicapi"
+end
+```
+
 
 Consider we have the following route definitions:
 
@@ -250,7 +251,7 @@ Most Alba features, including associations, key transformations, inheritance, an
 
 ```ruby
 class Api::V1::UsersController < ApplicationController
-  # @response [UserResource]
+  # @response Array<UserResource>
   def index
   end
 end
@@ -290,9 +291,42 @@ class Api::V1::UsersController < ApplicationController
 end
 ```
 
+
+### Parameters
+
+The `@param` tag can be used to describe query parameters:
+
+```ruby
+class Api::V1::UsersController < ApplicationController
+  # @param account_id The account the records are attached to
+  def index
+  end
+end
+```
+
+By default, parameters are required. To mark a parameter as optional, use a `?` after the parameter name:
+
+```ruby
+class Api::V1::UsersController < ApplicationController
+  # @param created_at? Filter records by creation date
+  def index
+  end
+end
+```
+
+You can also specify the type of the parameter by enclosing it in `{}` and providing it as a second argument:
+
+```ruby
+class Api::V1::UsersController < ApplicationController
+  # @param is_active {Boolean} Filter records by active status
+  def index
+  end
+end
+```
+
 ## Shared References
 
-`Rage::OpenAPI` allows you to have a file with [shared OpenAPI definitions](https://swagger.io/docs/specification/v3_0/components/) that you can reference from the tags like `@response` or `@request`. The file can either be in the YAML or JSON format and should have the root `components` key.
+`Rage::OpenAPI` allows you to have a file with [shared OpenAPI definitions](https://swagger.io/docs/specification/v3_0/components/) that you can reference from the tags like `@response`, `@request`, or `@param`. The file can either be in the YAML or JSON format and should have the root `components` key.
 
 For example, create the `config/openapi_components.yml` file with the following content:
 
