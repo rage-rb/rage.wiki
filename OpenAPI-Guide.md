@@ -1,3 +1,7 @@
+## Explore
+
+Use [OpenAPI Explorer](https://openapi-explorer.rage-rb.dev) to see what documentation `Rage::OpenAPI` generates without having to set up a project. Experiment with various tags and serializer combinations to understand how `Rage::OpenAPI` works.
+
 ## Usage
 
 `Rage::OpenAPI` is a lightweight solution that allows you to create and customize an OpenAPI specification for your application. To enable OpenAPI specification for an application, update your `config.ru` file to mount the `Rage::OpenAPI` component at the URL of your choice. For example:
