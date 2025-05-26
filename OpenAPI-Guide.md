@@ -1,6 +1,6 @@
-## Explore
+## Playground
 
-Use [OpenAPI Explorer](https://openapi-explorer.rage-rb.dev) to see what documentation `Rage::OpenAPI` generates without having to set up a project. Experiment with various tags and serializer combinations to understand how `Rage::OpenAPI` works.
+Use [OpenAPI Playground](https://openapi-playground.rage-rb.dev) to see what documentation `Rage::OpenAPI` generates without having to set up a project. Experiment with various tags and serializer combinations to understand how `Rage::OpenAPI` works.
 
 ## Usage
 
