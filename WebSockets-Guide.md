@@ -15,7 +15,7 @@ To enable `Rage::Cable`, update your `config.ru` file to mount the `RageCable` c
 
 ```ruby
 map "/cable" do
-  run Rage.cable.application
+  run Rage::Cable.application
 end
 ```
 
@@ -24,7 +24,7 @@ You can also use middlewares that are specific to the WebSocket clients:
 ```ruby
 map "/cable" do
   use MyWebSocketRateLimiter
-  run Rage.cable.application
+  run Rage::Cable.application
 end
 ```
 
@@ -79,7 +79,7 @@ end
 
 ## Migrating from ActionCable
 
-To migrate from ActionCable, mount the `Rage.cable.application` in your `config.ru` file and update parent classes for your connections and channels. [Rage.cable.broadcast](https://rage-rb.pages.dev/Rage/Cable#broadcast-class_method) can be used to publish messages to streams.
+To migrate from ActionCable, mount the `Rage::Cable.application` in your `config.ru` file and update parent classes for your connections and channels. [Rage::Cable.broadcast](https://rage-rb.pages.dev/Rage/Cable#broadcast-class_method) can be used to publish messages to streams.
 
 ## Redis Adapter
 
@@ -94,6 +94,15 @@ production:
 ```
 
 All keys except `adapter` and `channel_prefix` will be passed directly to [redis-client](https://github.com/redis-rb/redis-client?tab=readme-ov-file#configuration).
+
+## Available Protocols
+
+`Rage::Cable` supports two distinct protocols:
+
+* [ActionCable JSON](https://rage-rb.pages.dev/Rage/Cable/Protocols/ActioncableV1Json) - this is the default protocol that expects clients to use [@rails/actioncable](https://www.npmjs.com/package/@rails/actioncable) to communicate with the server.
+* [Raw JSON](https://rage-rb.pages.dev/Rage/Cable/Protocols/RawWebSocketJson) - this protocol removes the need for the [@rails/actioncable](https://www.npmjs.com/package/@rails/actioncable) dependency, allowing clients to communicate with the server using the native [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) object.
+
+The protocol can be selected using the [config.cable.protocol](https://rage-rb.pages.dev/Rage/Configuration#label-Cable+Configuration) configuration.
 
 ## Benchmarks
 
