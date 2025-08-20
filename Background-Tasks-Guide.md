@@ -58,7 +58,7 @@ In the event of a failure, Rage will retry deferred tasks up to 5 times with exp
 
 In rare cases, the queue might grow uncontrollably. Normally, this isn't a concern; running in the same process, Rage naturally balances between processing incoming requests and deferred tasks. This makes scaling your application very straightforward: if response times increase, it means Rage is spending more time processing deferred tasks, and more servers should be added.
 
-However, if each request generates a substantial number of deferred tasks, the backlog can grow faster than it is processed. To prevent this, `Rage::Deferred` can be configured to apply backpressure when the queue exceeds a specific number of tasks. Backpressure means that enqueuing new tasks will block until the queue size decreases. If the queue doesn't reduce enough within a specified interval (2 seconds by default), the `Rage::Deferred::PushTimeout` exception will be raised.
+However, if each request generates a substantial number of deferred tasks, the backlog can grow faster than it is processed. To prevent this, `Rage::Deferred` can be [configured](https://rage-rb.pages.dev/Rage/Configuration#label-Deferred+Configuration) to apply backpressure when the queue exceeds a specific number of tasks. Backpressure means that enqueuing new tasks will block until the queue size decreases. If the queue doesn't reduce enough within a specified interval (2 seconds by default), the `Rage::Deferred::PushTimeout` exception will be raised.
 
 ```ruby
 # enable backpressure
