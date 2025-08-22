@@ -13,6 +13,8 @@ To create a deferred task, define a class that includes the `Rage::Deferred::Tas
 
 ```ruby
 class SayHello
+  include Rage::Deferred::Task
+
   def perform(name:)
     Rage.logger.info "Hello, #{name}!"
   end
