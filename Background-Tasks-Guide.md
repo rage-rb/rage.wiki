@@ -51,7 +51,7 @@ end
 SayHelloService.call(name: "World")
 
 # push to the deferred queue
-Rage.deferred.wrap(SayHelloService).call(name: "World")
+Rage::Deferred.wrap(SayHelloService).call(name: "World")
 ```
 
 In the event of a failure, Rage will retry deferred tasks up to 5 times with exponential backoff.
