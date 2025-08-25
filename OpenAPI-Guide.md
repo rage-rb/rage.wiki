@@ -420,7 +420,7 @@ Rage.configure do
 end
 ```
 
-A custom tag resolver is a `proc` that is passed to the `config.openapi.tag_resolver` [configuration](https://rage-rb.pages.dev/Rage/Configuration). It is invoked for every endpoint `Rage::OpenAPI` processes and accepts three arguments:
+A custom tag resolver is a `proc` that is passed to the `config.openapi.tag_resolver` [configuration](https://rage-rb.pages.dev/Rage/Configuration#label-OpenAPI+Configuration). It is invoked for every endpoint `Rage::OpenAPI` processes and accepts three arguments:
 
 * the controller class;
 * the action symbol;
