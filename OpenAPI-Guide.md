@@ -8,7 +8,7 @@ Use [OpenAPI Playground](https://openapi-playground.rage-rb.dev) to see what doc
 
 ```ruby
 map "/publicapi" do
-  run Rage.openapi.application
+  run Rage::OpenAPI.application
 end
 ```
 
@@ -16,7 +16,7 @@ Alternatively, `Rage::OpenAPI` can also be mounted in `config/routes.rb`:
 
 ```ruby
 Rage.routes.draw do
-  mount Rage.openapi.application, at: "/publicapi"
+  mount Rage::OpenAPI.application, at: "/publicapi"
 end
 ```
 
@@ -385,11 +385,11 @@ class Api::V1::UsersController < ApplicationController
 end
 ```
 
-Additionally, you can limit `Rage::OpenAPI` to a specific namespace by passing it into the `Rage.openapi.application` call:
+Additionally, you can limit `Rage::OpenAPI` to a specific namespace by passing it into the `Rage::OpenAPI.application` call:
 
 ```ruby
 map "/publicapi" do
-  run Rage.openapi.application(namespace: "Api::V2")
+  run Rage::OpenAPI.application(namespace: "Api::V2")
 end
 ```
 
@@ -397,12 +397,12 @@ With this option, you can even have different specifications for different use c
 
 ```ruby
 map "/publicapi" do
-  run Rage.openapi.application(namespace: "Api::Public")
+  run Rage::OpenAPI.application(namespace: "Api::Public")
 end
 
 map "/internalapi" do
   use Rack::Auth::Basic
-  run Rage.openapi.application(namespace: "Api::Internal")
+  run Rage::OpenAPI.application(namespace: "Api::Internal")
 end
 ```
 
