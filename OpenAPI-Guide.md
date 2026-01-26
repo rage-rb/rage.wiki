@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This wiki page is no longer maintained. The OpenAPI documentation has moved to the official docs site: https://rage-rb.dev/docs/openapi**
+
+<hr />
+
 ## Playground
 
 Use [OpenAPI Playground](https://openapi-playground.rage-rb.dev) to see what documentation `Rage::OpenAPI` generates without having to set up a project. Experiment with various tags and serializer combinations to understand how `Rage::OpenAPI` works.
