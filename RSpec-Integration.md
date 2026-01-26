@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This wiki page is no longer maintained. The RSpec documentation has moved to the official docs site: https://rage-rb.dev/docs/rspec**
+
+<hr />
+
 Rage exposes the following methods to allow you to test your API endpoints:
 
 ```ruby
