@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This wiki page is no longer maintained. The Rails Integration documentation has moved to the official docs site: https://rage-rb.dev/docs/rails**
+
+<hr />
+
 # Intro
 
 This document will guide you through the process of integrating rage-rb into the existing Rails application - [rage-rb/rails-integration-app](https://github.com/rage-rb/rails-integration-app).
