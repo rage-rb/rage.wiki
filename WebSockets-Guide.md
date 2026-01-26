@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This wiki page is no longer maintained. The WebSockets documentation has moved to the official docs site: https://rage-rb.dev/docs/websockets**
+
+<hr />
+
 `Rage::Cable` is an ActionCable-compatible implementation of WebSocket server, allowing real-time communication between the client and the server.
 
 Similar to Action Cable, it routes messages based on "channels" and "streams" using just one underlying WebSocket connection and is fully compatible with [@rails/actioncable](https://www.npmjs.com/package/@rails/actioncable).
