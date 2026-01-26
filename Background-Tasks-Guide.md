@@ -1,3 +1,7 @@
+> [!NOTE]
+> **This wiki page is no longer maintained. The Background Tasks documentation has moved to the official docs site: https://rage-rb.dev/docs/deferred**
+
+<hr />
 
 `Rage::Deferred` is an in-process background job queue designed to offload long-running tasks from the request processing pipeline. This allows requests to be served to clients faster, without waiting for these tasks to complete.
 
